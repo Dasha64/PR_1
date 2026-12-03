@@ -37,7 +37,9 @@ partial class BallForm
         System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
         System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
         System.Windows.Forms.DataVisualization.Charting.Series series5 = new System.Windows.Forms.DataVisualization.Charting.Series();
+        System.Windows.Forms.DataVisualization.Charting.Series series6 = new System.Windows.Forms.DataVisualization.Charting.Series();
         _tips = new ToolTip(components);
+        _timerAnim = new System.Windows.Forms.Timer(components);
         _pnlLeft = new Panel();
         _grpParams = new GroupBox();
         _lblV0 = new Label();
@@ -48,6 +50,9 @@ partial class BallForm
         _numH = new NumericUpDown();
         _lblG = new Label();
         _numG = new NumericUpDown();
+        _trkV0 = new TrackBar();
+        _trkAlpha = new TrackBar();
+        _trkH = new TrackBar();
         _grpBall = new GroupBox();
         _chkDrag = new CheckBox();
         _lblMass = new Label();
@@ -58,17 +63,39 @@ partial class BallForm
         _numCd = new NumericUpDown();
         _grpActions = new GroupBox();
         _btnCalc = new Button();
+        _btnAddCompare = new Button();
+        _btnClearCompare = new Button();
         _btnExportChart = new Button();
+        _btnExportWindow = new Button();
         _pnlRight = new Panel();
         _grpResults = new GroupBox();
         _lblResults = new Label();
         _chartTraj = new System.Windows.Forms.DataVisualization.Charting.Chart();
+        _pnlAnim = new Panel();
+        _btnPlay = new Button();
+        _btnStopAnim = new Button();
+        _trkTime = new TrackBar();
+        _cmbSpeed = new ComboBox();
+        _lblTime = new Label();
+        _dgvCompare = new DataGridView();
+        _colShow = new DataGridViewCheckBoxColumn();
+        _colNum = new DataGridViewTextBoxColumn();
+        _colV0 = new DataGridViewTextBoxColumn();
+        _colAlpha = new DataGridViewTextBoxColumn();
+        _colH = new DataGridViewTextBoxColumn();
+        _colDrag = new DataGridViewTextBoxColumn();
+        _colL = new DataGridViewTextBoxColumn();
+        _colHmax = new DataGridViewTextBoxColumn();
+        _colT = new DataGridViewTextBoxColumn();
         _pnlLeft.SuspendLayout();
         _grpParams.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)_numV0).BeginInit();
         ((System.ComponentModel.ISupportInitialize)_numAlpha).BeginInit();
         ((System.ComponentModel.ISupportInitialize)_numH).BeginInit();
         ((System.ComponentModel.ISupportInitialize)_numG).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)_trkV0).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)_trkAlpha).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)_trkH).BeginInit();
         _grpBall.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)_numMass).BeginInit();
         ((System.ComponentModel.ISupportInitialize)_numRadius).BeginInit();
@@ -77,7 +104,15 @@ partial class BallForm
         _pnlRight.SuspendLayout();
         _grpResults.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)_chartTraj).BeginInit();
+        _pnlAnim.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)_trkTime).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)_dgvCompare).BeginInit();
         SuspendLayout();
+        // 
+        // _timerAnim
+        // 
+        _timerAnim.Interval = 20;
+        _timerAnim.Tick += _timerAnim_Tick;
         // 
         // _tips
         // 
@@ -96,24 +131,27 @@ partial class BallForm
         _pnlLeft.Margin = new Padding(4, 4, 4, 4);
         _pnlLeft.Name = "_pnlLeft";
         _pnlLeft.Padding = new Padding(8, 8, 8, 8);
-        _pnlLeft.Size = new Size(275, 640);
+        _pnlLeft.Size = new Size(275, 720);
         _pnlLeft.TabIndex = 0;
         // 
         // _grpParams
         // 
         _grpParams.Controls.Add(_lblV0);
         _grpParams.Controls.Add(_numV0);
+        _grpParams.Controls.Add(_trkV0);
         _grpParams.Controls.Add(_lblAlpha);
         _grpParams.Controls.Add(_numAlpha);
+        _grpParams.Controls.Add(_trkAlpha);
         _grpParams.Controls.Add(_lblH);
         _grpParams.Controls.Add(_numH);
+        _grpParams.Controls.Add(_trkH);
         _grpParams.Controls.Add(_lblG);
         _grpParams.Controls.Add(_numG);
         _grpParams.Location = new Point(8, 8);
         _grpParams.Margin = new Padding(4, 4, 4, 4);
         _grpParams.Name = "_grpParams";
         _grpParams.Padding = new Padding(4, 4, 4, 4);
-        _grpParams.Size = new Size(252, 170);
+        _grpParams.Size = new Size(252, 272);
         _grpParams.TabIndex = 0;
         _grpParams.TabStop = false;
         _grpParams.Text = "Параметри удару";
@@ -145,7 +183,7 @@ partial class BallForm
         // 
         // _lblAlpha
         // 
-        _lblAlpha.Location = new Point(12, 65);
+        _lblAlpha.Location = new Point(12, 99);
         _lblAlpha.Margin = new Padding(4, 0, 4, 0);
         _lblAlpha.Name = "_lblAlpha";
         _lblAlpha.Size = new Size(120, 20);
@@ -156,7 +194,7 @@ partial class BallForm
         // _numAlpha
         // 
         _numAlpha.DecimalPlaces = 1;
-        _numAlpha.Location = new Point(140, 62);
+        _numAlpha.Location = new Point(140, 96);
         _numAlpha.Margin = new Padding(4, 4, 4, 4);
         _numAlpha.Maximum = new decimal(new int[] { 85, 0, 0, 0 });
         _numAlpha.Minimum = new decimal(new int[] { 30, 0, 0, int.MinValue });
@@ -169,7 +207,7 @@ partial class BallForm
         // 
         // _lblH
         // 
-        _lblH.Location = new Point(12, 99);
+        _lblH.Location = new Point(12, 167);
         _lblH.Margin = new Padding(4, 0, 4, 0);
         _lblH.Name = "_lblH";
         _lblH.Size = new Size(120, 20);
@@ -181,7 +219,7 @@ partial class BallForm
         // 
         _numH.DecimalPlaces = 2;
         _numH.Increment = new decimal(new int[] { 1, 0, 0, 65536 });
-        _numH.Location = new Point(140, 96);
+        _numH.Location = new Point(140, 164);
         _numH.Margin = new Padding(4, 4, 4, 4);
         _numH.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
         _numH.Name = "_numH";
@@ -193,7 +231,7 @@ partial class BallForm
         // 
         // _lblG
         // 
-        _lblG.Location = new Point(12, 133);
+        _lblG.Location = new Point(12, 235);
         _lblG.Margin = new Padding(4, 0, 4, 0);
         _lblG.Name = "_lblG";
         _lblG.Size = new Size(120, 20);
@@ -205,7 +243,7 @@ partial class BallForm
         // 
         _numG.DecimalPlaces = 2;
         _numG.Increment = new decimal(new int[] { 1, 0, 0, 131072 });
-        _numG.Location = new Point(140, 130);
+        _numG.Location = new Point(140, 232);
         _numG.Margin = new Padding(4, 4, 4, 4);
         _numG.Maximum = new decimal(new int[] { 30, 0, 0, 0 });
         _numG.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
@@ -216,6 +254,51 @@ partial class BallForm
         _numG.Value = new decimal(new int[] { 981, 0, 0, 131072 });
         _numG.ValueChanged += _num_ValueChanged;
         // 
+        // _trkV0
+        // 
+        _trkV0.AutoSize = false;
+        _trkV0.LargeChange = 5;
+        _trkV0.Location = new Point(12, 60);
+        _trkV0.Margin = new Padding(4, 4, 4, 4);
+        _trkV0.Maximum = 60;
+        _trkV0.Minimum = 1;
+        _trkV0.Name = "_trkV0";
+        _trkV0.Size = new Size(226, 32);
+        _trkV0.TabIndex = 2;
+        _trkV0.TickFrequency = 5;
+        _trkV0.Value = 25;
+        _trkV0.Scroll += _trk_Scroll;
+        // 
+        // _trkAlpha
+        // 
+        _trkAlpha.AutoSize = false;
+        _trkAlpha.LargeChange = 5;
+        _trkAlpha.Location = new Point(12, 128);
+        _trkAlpha.Margin = new Padding(4, 4, 4, 4);
+        _trkAlpha.Maximum = 85;
+        _trkAlpha.Minimum = -30;
+        _trkAlpha.Name = "_trkAlpha";
+        _trkAlpha.Size = new Size(226, 32);
+        _trkAlpha.TabIndex = 5;
+        _trkAlpha.TickFrequency = 5;
+        _trkAlpha.Value = 30;
+        _trkAlpha.Scroll += _trk_Scroll;
+        // 
+        // _trkH
+        // 
+        _trkH.AutoSize = false;
+        _trkH.LargeChange = 10;
+        _trkH.Location = new Point(12, 196);
+        _trkH.Margin = new Padding(4, 4, 4, 4);
+        _trkH.Maximum = 100;
+        _trkH.Minimum = 0;
+        _trkH.Name = "_trkH";
+        _trkH.Size = new Size(226, 32);
+        _trkH.TabIndex = 8;
+        _trkH.TickFrequency = 10;
+        _trkH.Value = 5;
+        _trkH.Scroll += _trk_Scroll;
+        // 
         // _grpBall
         // 
         _grpBall.Controls.Add(_chkDrag);
@@ -225,7 +308,7 @@ partial class BallForm
         _grpBall.Controls.Add(_numRadius);
         _grpBall.Controls.Add(_lblCd);
         _grpBall.Controls.Add(_numCd);
-        _grpBall.Location = new Point(8, 186);
+        _grpBall.Location = new Point(8, 288);
         _grpBall.Margin = new Padding(4, 4, 4, 4);
         _grpBall.Name = "_grpBall";
         _grpBall.Padding = new Padding(4, 4, 4, 4);
@@ -322,12 +405,15 @@ partial class BallForm
         // _grpActions
         // 
         _grpActions.Controls.Add(_btnCalc);
+        _grpActions.Controls.Add(_btnAddCompare);
+        _grpActions.Controls.Add(_btnClearCompare);
         _grpActions.Controls.Add(_btnExportChart);
-        _grpActions.Location = new Point(8, 358);
+        _grpActions.Controls.Add(_btnExportWindow);
+        _grpActions.Location = new Point(8, 460);
         _grpActions.Margin = new Padding(4, 4, 4, 4);
         _grpActions.Name = "_grpActions";
         _grpActions.Padding = new Padding(4, 4, 4, 4);
-        _grpActions.Size = new Size(252, 104);
+        _grpActions.Size = new Size(252, 180);
         _grpActions.TabIndex = 2;
         _grpActions.TabStop = false;
         _grpActions.Text = "Дії";
@@ -344,16 +430,49 @@ partial class BallForm
         _btnCalc.UseVisualStyleBackColor = true;
         _btnCalc.Click += _btnCalc_Click;
         // 
+        // _btnAddCompare
+        // 
+        _btnAddCompare.Location = new Point(12, 64);
+        _btnAddCompare.Margin = new Padding(4, 4, 4, 4);
+        _btnAddCompare.Name = "_btnAddCompare";
+        _btnAddCompare.Size = new Size(112, 30);
+        _btnAddCompare.TabIndex = 1;
+        _btnAddCompare.Text = "До порівняння";
+        _btnAddCompare.UseVisualStyleBackColor = true;
+        _btnAddCompare.Click += _btnAddCompare_Click;
+        // 
+        // _btnClearCompare
+        // 
+        _btnClearCompare.Location = new Point(128, 64);
+        _btnClearCompare.Margin = new Padding(4, 4, 4, 4);
+        _btnClearCompare.Name = "_btnClearCompare";
+        _btnClearCompare.Size = new Size(112, 30);
+        _btnClearCompare.TabIndex = 2;
+        _btnClearCompare.Text = "Очистити";
+        _btnClearCompare.UseVisualStyleBackColor = true;
+        _btnClearCompare.Click += _btnClearCompare_Click;
+        // 
         // _btnExportChart
         // 
-        _btnExportChart.Location = new Point(12, 64);
+        _btnExportChart.Location = new Point(12, 100);
         _btnExportChart.Margin = new Padding(4, 4, 4, 4);
         _btnExportChart.Name = "_btnExportChart";
         _btnExportChart.Size = new Size(228, 30);
-        _btnExportChart.TabIndex = 1;
+        _btnExportChart.TabIndex = 3;
         _btnExportChart.Text = "Зберегти графік у PNG";
         _btnExportChart.UseVisualStyleBackColor = true;
         _btnExportChart.Click += _btnExportChart_Click;
+        // 
+        // _btnExportWindow
+        // 
+        _btnExportWindow.Location = new Point(12, 136);
+        _btnExportWindow.Margin = new Padding(4, 4, 4, 4);
+        _btnExportWindow.Name = "_btnExportWindow";
+        _btnExportWindow.Size = new Size(228, 30);
+        _btnExportWindow.TabIndex = 4;
+        _btnExportWindow.Text = "Зберегти вікно у PNG";
+        _btnExportWindow.UseVisualStyleBackColor = true;
+        _btnExportWindow.Click += _btnExportWindow_Click;
         // 
         // _pnlRight
         // 
@@ -363,7 +482,7 @@ partial class BallForm
         _pnlRight.Margin = new Padding(4, 4, 4, 4);
         _pnlRight.Name = "_pnlRight";
         _pnlRight.Padding = new Padding(8, 8, 8, 8);
-        _pnlRight.Size = new Size(270, 640);
+        _pnlRight.Size = new Size(270, 720);
         _pnlRight.TabIndex = 2;
         // 
         // _grpResults
@@ -455,20 +574,210 @@ partial class BallForm
         series5.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Cross;
         series5.Name = "Landing";
         _chartTraj.Series.Add(series5);
-        _chartTraj.Size = new Size(635, 640);
+        series6.ChartArea = "Main";
+        series6.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Point;
+        series6.Color = Color.Orange;
+        series6.IsVisibleInLegend = false;
+        series6.Legend = "Legend1";
+        series6.MarkerBorderColor = Color.Black;
+        series6.MarkerBorderWidth = 2;
+        series6.MarkerSize = 16;
+        series6.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Circle;
+        series6.Name = "Ball";
+        _chartTraj.Series.Add(series6);
+        _chartTraj.Size = new Size(635, 484);
         _chartTraj.TabIndex = 1;
         title1.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
         title1.Name = "Title1";
         title1.Text = "Траєкторія польоту м'яча після удару футболіста";
         _chartTraj.Titles.Add(title1);
         // 
+        // _pnlAnim
+        // 
+        _pnlAnim.Controls.Add(_btnPlay);
+        _pnlAnim.Controls.Add(_btnStopAnim);
+        _pnlAnim.Controls.Add(_trkTime);
+        _pnlAnim.Controls.Add(_cmbSpeed);
+        _pnlAnim.Controls.Add(_lblTime);
+        _pnlAnim.Dock = DockStyle.Bottom;
+        _pnlAnim.Location = new Point(275, 644);
+        _pnlAnim.Margin = new Padding(4, 4, 4, 4);
+        _pnlAnim.Name = "_pnlAnim";
+        _pnlAnim.Size = new Size(635, 76);
+        _pnlAnim.TabIndex = 4;
+        // 
+        // _btnPlay
+        // 
+        _btnPlay.Location = new Point(8, 8);
+        _btnPlay.Margin = new Padding(4, 4, 4, 4);
+        _btnPlay.Name = "_btnPlay";
+        _btnPlay.Size = new Size(105, 32);
+        _btnPlay.TabIndex = 0;
+        _btnPlay.Text = "▶ Політ";
+        _btnPlay.UseVisualStyleBackColor = true;
+        _btnPlay.Click += _btnPlay_Click;
+        // 
+        // _btnStopAnim
+        // 
+        _btnStopAnim.Location = new Point(118, 8);
+        _btnStopAnim.Margin = new Padding(4, 4, 4, 4);
+        _btnStopAnim.Name = "_btnStopAnim";
+        _btnStopAnim.Size = new Size(105, 32);
+        _btnStopAnim.TabIndex = 1;
+        _btnStopAnim.Text = "■ Стоп";
+        _btnStopAnim.UseVisualStyleBackColor = true;
+        _btnStopAnim.Click += _btnStopAnim_Click;
+        // 
+        // _trkTime
+        // 
+        _trkTime.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        _trkTime.AutoSize = false;
+        _trkTime.LargeChange = 50;
+        _trkTime.Location = new Point(230, 8);
+        _trkTime.Margin = new Padding(4, 4, 4, 4);
+        _trkTime.Maximum = 1000;
+        _trkTime.Name = "_trkTime";
+        _trkTime.Size = new Size(300, 32);
+        _trkTime.SmallChange = 5;
+        _trkTime.TabIndex = 2;
+        _trkTime.TickFrequency = 100;
+        _trkTime.Scroll += _trkTime_Scroll;
+        // 
+        // _cmbSpeed
+        // 
+        _cmbSpeed.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        _cmbSpeed.DropDownStyle = ComboBoxStyle.DropDownList;
+        _cmbSpeed.Items.AddRange(new object[] { "0.1× (дуже повільно)", "0.25×", "0.5×", "1× (реальний час)", "2×", "4×" });
+        _cmbSpeed.Location = new Point(538, 10);
+        _cmbSpeed.Margin = new Padding(4, 4, 4, 4);
+        _cmbSpeed.Name = "_cmbSpeed";
+        _cmbSpeed.Size = new Size(90, 28);
+        _cmbSpeed.TabIndex = 3;
+        _cmbSpeed.SelectedIndexChanged += _cmbSpeed_SelectedIndexChanged;
+        // 
+        // _lblTime
+        // 
+        _lblTime.Location = new Point(8, 46);
+        _lblTime.Margin = new Padding(4, 0, 4, 0);
+        _lblTime.Name = "_lblTime";
+        _lblTime.Size = new Size(520, 24);
+        _lblTime.TabIndex = 4;
+        _lblTime.Text = "t = 0.00 с";
+        _lblTime.TextAlign = ContentAlignment.MiddleLeft;
+        _lblTime.Font = new Font("Consolas", 10F);
+        // 
+        // _dgvCompare
+        // 
+        _dgvCompare.AllowUserToAddRows = false;
+        _dgvCompare.AllowUserToDeleteRows = false;
+        _dgvCompare.AllowUserToResizeRows = false;
+        _dgvCompare.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        _dgvCompare.BackgroundColor = SystemColors.Window;
+        _dgvCompare.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        _dgvCompare.Columns.AddRange(new DataGridViewColumn[] { _colShow, _colNum, _colV0, _colAlpha, _colH, _colDrag, _colL, _colHmax, _colT });
+        _dgvCompare.Dock = DockStyle.Bottom;
+        _dgvCompare.Location = new Point(275, 484);
+        _dgvCompare.Margin = new Padding(4, 4, 4, 4);
+        _dgvCompare.MultiSelect = false;
+        _dgvCompare.Name = "_dgvCompare";
+        _dgvCompare.RowHeadersVisible = false;
+        _dgvCompare.RowHeadersWidth = 51;
+        _dgvCompare.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        _dgvCompare.Size = new Size(635, 160);
+        _dgvCompare.TabIndex = 3;
+        _dgvCompare.CellValueChanged += _dgvCompare_CellValueChanged;
+        _dgvCompare.CurrentCellDirtyStateChanged += _dgvCompare_CurrentCellDirtyStateChanged;
+        // 
+        // _colShow
+        // 
+        _colShow.FillWeight = 45F;
+        _colShow.HeaderText = "Показ";
+        _colShow.MinimumWidth = 6;
+        _colShow.Name = "_colShow";
+        _colShow.ReadOnly = false;
+        _colShow.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // 
+        // _colNum
+        // 
+        _colNum.FillWeight = 35F;
+        _colNum.HeaderText = "№";
+        _colNum.MinimumWidth = 6;
+        _colNum.Name = "_colNum";
+        _colNum.ReadOnly = true;
+        _colNum.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // 
+        // _colV0
+        // 
+        _colV0.FillWeight = 60F;
+        _colV0.HeaderText = "v₀, м/с";
+        _colV0.MinimumWidth = 6;
+        _colV0.Name = "_colV0";
+        _colV0.ReadOnly = true;
+        _colV0.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // 
+        // _colAlpha
+        // 
+        _colAlpha.FillWeight = 50F;
+        _colAlpha.HeaderText = "α, °";
+        _colAlpha.MinimumWidth = 6;
+        _colAlpha.Name = "_colAlpha";
+        _colAlpha.ReadOnly = true;
+        _colAlpha.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // 
+        // _colH
+        // 
+        _colH.FillWeight = 50F;
+        _colH.HeaderText = "h, м";
+        _colH.MinimumWidth = 6;
+        _colH.Name = "_colH";
+        _colH.ReadOnly = true;
+        _colH.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // 
+        // _colDrag
+        // 
+        _colDrag.FillWeight = 50F;
+        _colDrag.HeaderText = "Опір";
+        _colDrag.MinimumWidth = 6;
+        _colDrag.Name = "_colDrag";
+        _colDrag.ReadOnly = true;
+        _colDrag.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // 
+        // _colL
+        // 
+        _colL.FillWeight = 60F;
+        _colL.HeaderText = "L, м";
+        _colL.MinimumWidth = 6;
+        _colL.Name = "_colL";
+        _colL.ReadOnly = true;
+        _colL.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // 
+        // _colHmax
+        // 
+        _colHmax.FillWeight = 60F;
+        _colHmax.HeaderText = "H, м";
+        _colHmax.MinimumWidth = 6;
+        _colHmax.Name = "_colHmax";
+        _colHmax.ReadOnly = true;
+        _colHmax.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // 
+        // _colT
+        // 
+        _colT.FillWeight = 60F;
+        _colT.HeaderText = "T, с";
+        _colT.MinimumWidth = 6;
+        _colT.Name = "_colT";
+        _colT.ReadOnly = true;
+        _colT.SortMode = DataGridViewColumnSortMode.NotSortable;
+        // 
         // BallForm
         // 
         AcceptButton = _btnCalc;
         AutoScaleDimensions = new SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1180, 640);
+        ClientSize = new Size(1180, 720);
         Controls.Add(_chartTraj);
+        Controls.Add(_dgvCompare);
+        Controls.Add(_pnlAnim);
         Controls.Add(_pnlRight);
         Controls.Add(_pnlLeft);
         Margin = new Padding(4, 4, 4, 4);
@@ -476,6 +785,7 @@ partial class BallForm
         Name = "BallForm";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Варіант 11. Траєкторія польоту м'яча після удару футболіста";
+        FormClosing += BallForm_FormClosing;
         Load += BallForm_Load;
         _pnlLeft.ResumeLayout(false);
         _grpParams.ResumeLayout(false);
@@ -483,6 +793,9 @@ partial class BallForm
         ((System.ComponentModel.ISupportInitialize)_numAlpha).EndInit();
         ((System.ComponentModel.ISupportInitialize)_numH).EndInit();
         ((System.ComponentModel.ISupportInitialize)_numG).EndInit();
+        ((System.ComponentModel.ISupportInitialize)_trkV0).EndInit();
+        ((System.ComponentModel.ISupportInitialize)_trkAlpha).EndInit();
+        ((System.ComponentModel.ISupportInitialize)_trkH).EndInit();
         _grpBall.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)_numMass).EndInit();
         ((System.ComponentModel.ISupportInitialize)_numRadius).EndInit();
@@ -491,12 +804,16 @@ partial class BallForm
         _pnlRight.ResumeLayout(false);
         _grpResults.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)_chartTraj).EndInit();
+        _pnlAnim.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)_trkTime).EndInit();
+        ((System.ComponentModel.ISupportInitialize)_dgvCompare).EndInit();
         ResumeLayout(false);
     }
 
     #endregion
 
     private System.Windows.Forms.ToolTip _tips;
+    private System.Windows.Forms.Timer _timerAnim;
     private System.Windows.Forms.Panel _pnlLeft;
     private System.Windows.Forms.GroupBox _grpParams;
     private System.Windows.Forms.Label _lblV0;
@@ -507,6 +824,9 @@ partial class BallForm
     private System.Windows.Forms.NumericUpDown _numH;
     private System.Windows.Forms.Label _lblG;
     private System.Windows.Forms.NumericUpDown _numG;
+    private System.Windows.Forms.TrackBar _trkV0;
+    private System.Windows.Forms.TrackBar _trkAlpha;
+    private System.Windows.Forms.TrackBar _trkH;
     private System.Windows.Forms.GroupBox _grpBall;
     private System.Windows.Forms.CheckBox _chkDrag;
     private System.Windows.Forms.Label _lblMass;
@@ -517,9 +837,28 @@ partial class BallForm
     private System.Windows.Forms.NumericUpDown _numCd;
     private System.Windows.Forms.GroupBox _grpActions;
     private System.Windows.Forms.Button _btnCalc;
+    private System.Windows.Forms.Button _btnAddCompare;
+    private System.Windows.Forms.Button _btnClearCompare;
     private System.Windows.Forms.Button _btnExportChart;
+    private System.Windows.Forms.Button _btnExportWindow;
     private System.Windows.Forms.Panel _pnlRight;
     private System.Windows.Forms.GroupBox _grpResults;
     private System.Windows.Forms.Label _lblResults;
     private System.Windows.Forms.DataVisualization.Charting.Chart _chartTraj;
+    private System.Windows.Forms.Panel _pnlAnim;
+    private System.Windows.Forms.Button _btnPlay;
+    private System.Windows.Forms.Button _btnStopAnim;
+    private System.Windows.Forms.TrackBar _trkTime;
+    private System.Windows.Forms.ComboBox _cmbSpeed;
+    private System.Windows.Forms.Label _lblTime;
+    private System.Windows.Forms.DataGridView _dgvCompare;
+    private System.Windows.Forms.DataGridViewCheckBoxColumn _colShow;
+    private System.Windows.Forms.DataGridViewTextBoxColumn _colNum;
+    private System.Windows.Forms.DataGridViewTextBoxColumn _colV0;
+    private System.Windows.Forms.DataGridViewTextBoxColumn _colAlpha;
+    private System.Windows.Forms.DataGridViewTextBoxColumn _colH;
+    private System.Windows.Forms.DataGridViewTextBoxColumn _colDrag;
+    private System.Windows.Forms.DataGridViewTextBoxColumn _colL;
+    private System.Windows.Forms.DataGridViewTextBoxColumn _colHmax;
+    private System.Windows.Forms.DataGridViewTextBoxColumn _colT;
 }
